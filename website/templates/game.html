@@ -1,0 +1,102 @@
+<!-- game.html -->
+{% extends 'base.html' %}
+
+{% block title %}Mini Jeu{% endblock %}
+
+{% block content %}
+
+<h1>🎲 Simulation des Dés</h1>
+
+<p>
+    On lance deux dés aléatoires puis on vérifie si les résultats sont identiques.
+</p>
+
+<br>
+
+<div class="card">
+    <h2>Probabilité Théorique</h2>
+
+    <p>
+        La probabilité d'obtenir deux dés égaux est :
+    </p>
+
+    <br>
+
+    <h2 style="color:#c084fc;">
+        6 / 36 = {{ prob_theorique }}
+    </h2>
+</div>
+
+<br>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <button type="submit" class="btn">
+        Lancer la Simulation
+    </button>
+</form>
+
+{% if resultats %}
+
+<br><br>
+
+<h2>Résultats des 10 Lancers</h2>
+
+<div class="results-grid">
+
+    {% for r in resultats %}
+
+    <div class="dice-card">
+
+        <p>
+            🎲 Dé 1 :
+            <strong>{{ r.de1 }}</strong>
+        </p>
+
+        <p>
+            🎲 Dé 2 :
+            <strong>{{ r.de2 }}</strong>
+        </p>
+
+        <br>
+
+        {% if r.egal %}
+            <span class="success">✓ Résultats Égaux</span>
+        {% else %}
+            <span class="danger">✗ Résultats Différents</span>
+        {% endif %}
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+<br><br>
+
+<h2>📊 Tableau des Simulations</h2>
+
+<table>
+
+    <tr>
+        <th>Expériences (n)</th>
+        <th>Probabilité Simulée</th>
+        <th>Écart avec 6/36</th>
+    </tr>
+
+    {% for s in simulations %}
+
+    <tr>
+        <td>{{ s.n }}</td>
+        <td>{{ s.probabilite }}</td>
+        <td>{{ s.ecart }}</td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endif %}
+
+{% endblock %}

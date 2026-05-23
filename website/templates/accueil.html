@@ -1,0 +1,43 @@
+<!-- accueil.html -->
+{% extends 'base.html' %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block content %}
+
+<h1>Bienvenue 👋</h1>
+
+<p>
+    Plateforme éducative créée par <strong>Sabri Mohamed</strong>.
+    Explorez le mini jeu de probabilités et les cours de programmation.
+</p>
+
+<div class="card">
+    <h2>🎲 Mini Jeu</h2>
+
+    <p>
+        Simulation interactive du lancer de deux dés avec calcul des probabilités.
+    </p>
+
+    <br>
+
+    <a href="/game/">
+        <button class="btn">Jouer Maintenant</button>
+    </a>
+</div>
+
+<div class="card">
+    <h2>📚 Cours</h2>
+
+    <p>
+        Découvrez les notions de Programmation Orientée Objet et gestion des exceptions.
+    </p>
+
+    <br>
+
+    <a href="/cours/">
+        <button class="btn">Voir les Cours</button>
+    </a>
+</div>
+
+{% endblock %}

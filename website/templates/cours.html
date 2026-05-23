@@ -1,0 +1,198 @@
+{% extends 'base.html' %}
+{% block title %}Cours{% endblock %}
+
+{% block content %}
+
+<h1>Cours Python</h1>
+<br>
+
+<button onclick="showTab('exceptions')" id="btn-exceptions" style="background-color: #6c63ff; color: white; padding: 8px 18px; border: none; border-radius: 6px; cursor: pointer; margin-right: 10px;">
+  Gestion des exceptions
+</button>
+<button onclick="showTab('oop')" id="btn-oop" style="background-color: #1a1d27; color: #e8eaf0; padding: 8px 18px; border: 1px solid #2e3347; border-radius: 6px; cursor: pointer;">
+  Programmation Orientée Objet
+</button>
+
+<br><br>
+
+<!-- EXCEPTIONS -->
+<div id="exceptions">
+
+  <h2>Gestion des exceptions</h2>
+  <br>
+  <p>Quand Python rencontre une erreur pendant l'exécution, il lève une exception. Sans gestion, le programme s'arrête.</p>
+  <br>
+
+  <h3>try / except</h3>
+  <p>La structure de base pour attraper une erreur :</p>
+  <pre><code>try:
+    nombre = int(input("Entrez un nombre : "))
+    resultat = 10 / nombre
+    print(resultat)
+except ValueError:
+    print("Ce n'est pas un nombre !")
+except ZeroDivisionError:
+    print("Division par zero impossible !")</code></pre>
+
+  <br>
+  <h3>else et finally</h3>
+  <p>else s'execute si aucune erreur. finally s'execute toujours.</p>
+  <pre><code>try:
+    f = open("fichier.txt", "r")
+    contenu = f.read()
+except FileNotFoundError:
+    print("Fichier introuvable.")
+else:
+    print("Lu avec succes :", contenu)
+finally:
+    print("Termine.")</code></pre>
+
+  <br>
+  <h3>raise</h3>
+  <p>On peut lever une exception manuellement avec raise :</p>
+  <pre><code>def diviser(a, b):
+    if b == 0:
+        raise ValueError("Le diviseur ne peut pas etre zero !")
+    return a / b
+
+try:
+    print(diviser(10, 0))
+except ValueError as e:
+    print("Erreur :", e)</code></pre>
+
+  <br>
+  <h3>Exceptions courantes</h3>
+  <br>
+  <table style="width: 100%; border-collapse: collapse;">
+    <tr style="background-color: #1a1d27;">
+      <th style="padding: 10px; text-align: left; border-bottom: 1px solid #2e3347;">Exception</th>
+      <th style="padding: 10px; text-align: left; border-bottom: 1px solid #2e3347;">Cause</th>
+      <th style="padding: 10px; text-align: left; border-bottom: 1px solid #2e3347;">Exemple</th>
+    </tr>
+    <tr>
+      <td style="padding: 10px; border-bottom: 1px solid #2e3347;">ValueError</td>
+      <td style="padding: 10px; border-bottom: 1px solid #2e3347;">Valeur incorrecte</td>
+      <td style="padding: 10px; border-bottom: 1px solid #2e3347;">int("abc")</td>
+    </tr>
+    <tr>
+      <td style="padding: 10px; border-bottom: 1px solid #2e3347;">ZeroDivisionError</td>
+      <td style="padding: 10px; border-bottom: 1px solid #2e3347;">Division par zero</td>
+      <td style="padding: 10px; border-bottom: 1px solid #2e3347;">10 / 0</td>
+    </tr>
+    <tr>
+      <td style="padding: 10px; border-bottom: 1px solid #2e3347;">TypeError</td>
+      <td style="padding: 10px; border-bottom: 1px solid #2e3347;">Type incorrect</td>
+      <td style="padding: 10px; border-bottom: 1px solid #2e3347;">"2" + 2</td>
+    </tr>
+    <tr>
+      <td style="padding: 10px; border-bottom: 1px solid #2e3347;">IndexError</td>
+      <td style="padding: 10px; border-bottom: 1px solid #2e3347;">Indice hors limites</td>
+      <td style="padding: 10px; border-bottom: 1px solid #2e3347;">[1,2][5]</td>
+    </tr>
+    <tr>
+      <td style="padding: 10px; border-bottom: 1px solid #2e3347;">KeyError</td>
+      <td style="padding: 10px; border-bottom: 1px solid #2e3347;">Cle absente</td>
+      <td style="padding: 10px; border-bottom: 1px solid #2e3347;">{"a":1}["b"]</td>
+    </tr>
+    <tr>
+      <td style="padding: 10px; border-bottom: 1px solid #2e3347;">FileNotFoundError</td>
+      <td style="padding: 10px; border-bottom: 1px solid #2e3347;">Fichier introuvable</td>
+      <td style="padding: 10px; border-bottom: 1px solid #2e3347;">open("x.txt")</td>
+    </tr>
+  </table>
+
+</div>
+
+<!-- OOP -->
+<div id="oop" style="display: none;">
+
+  <h2>Programmation Orientée Objet</h2>
+  <br>
+  <p>La POO permet d'organiser le code en classes et objets. Une classe est un modèle, un objet est une instance de ce modèle.</p>
+  <br>
+
+  <h3>Classe et objet</h3>
+  <pre><code>class Etudiant:
+    def __init__(self, nom, age):
+        self.nom = nom
+        self.age = age
+        self.notes = []
+
+    def ajouter_note(self, note):
+        self.notes.append(note)
+
+    def moyenne(self):
+        if len(self.notes) == 0:
+            return 0
+        return sum(self.notes) / len(self.notes)
+
+    def __str__(self):
+        return self.nom + " - " + str(self.age) + " ans"
+
+e1 = Etudiant("Yato", 20)
+e1.ajouter_note(15)
+e1.ajouter_note(18)
+print(e1)
+print(e1.moyenne())</code></pre>
+
+  <br>
+  <h3>Héritage</h3>
+  <p>Une classe enfant hérite des attributs et méthodes de la classe parent.</p>
+  <pre><code>class Animal:
+    def __init__(self, nom):
+        self.nom = nom
+
+    def parler(self):
+        return "..."
+
+class Chien(Animal):
+    def parler(self):
+        return "Woof !"
+
+class Chat(Animal):
+    def parler(self):
+        return "Miaou !"
+
+c = Chien("Rex")
+print(c.nom + " dit : " + c.parler())</code></pre>
+
+  <br>
+  <h3>Encapsulation</h3>
+  <p>On protège les attributs avec __ pour les rendre privés.</p>
+  <pre><code>class Compte:
+    def __init__(self, solde):
+        self.__solde = solde
+
+    def deposer(self, montant):
+        self.__solde += montant
+
+    def retirer(self, montant):
+        if montant > self.__solde:
+            raise ValueError("Solde insuffisant")
+        self.__solde -= montant
+
+    def get_solde(self):
+        return self.__solde
+
+c = Compte(1000)
+c.deposer(500)
+print(c.get_solde())</code></pre>
+
+</div>
+
+<script>
+  function showTab(tab) {
+    document.getElementById('exceptions').style.display = 'none'
+    document.getElementById('oop').style.display = 'none'
+    document.getElementById('btn-exceptions').style.backgroundColor = '#1a1d27'
+    document.getElementById('btn-exceptions').style.border = '1px solid #2e3347'
+    document.getElementById('btn-oop').style.backgroundColor = '#1a1d27'
+    document.getElementById('btn-oop').style.border = '1px solid #2e3347'
+
+    document.getElementById(tab).style.display = 'block'
+    document.getElementById('btn-' + tab).style.backgroundColor = '#6c63ff'
+    document.getElementById('btn-' + tab).style.border = 'none'
+  }
+</script>
+
+{% endblock %}

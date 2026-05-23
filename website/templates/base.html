@@ -1,0 +1,244 @@
+<!-- base.html -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %} | Sabri Mohamed</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:'Poppins',sans-serif;
+            background:
+                radial-gradient(circle at top left,#1d2671 0%,transparent 30%),
+                radial-gradient(circle at bottom right,#c33764 0%,transparent 30%),
+                #0b1020;
+            color:white;
+            min-height:100vh;
+            padding:40px 20px;
+        }
+
+        .container{
+            max-width:1200px;
+            margin:auto;
+        }
+
+        .navbar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:20px 30px;
+            background:rgba(255,255,255,0.05);
+            border:1px solid rgba(255,255,255,0.08);
+            backdrop-filter:blur(14px);
+            border-radius:20px;
+            margin-bottom:40px;
+            box-shadow:0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .logo{
+            font-size:28px;
+            font-weight:700;
+            background:linear-gradient(to right,#8b5cf6,#ec4899);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+        }
+
+        .nav-links{
+            display:flex;
+            gap:15px;
+        }
+
+        .nav-links a{
+            text-decoration:none;
+            color:#d1d5db;
+            padding:10px 18px;
+            border-radius:12px;
+            transition:0.3s;
+            font-weight:500;
+        }
+
+        .nav-links a:hover{
+            background:rgba(255,255,255,0.08);
+            color:white;
+        }
+
+        .content{
+            background:rgba(255,255,255,0.04);
+            border:1px solid rgba(255,255,255,0.08);
+            backdrop-filter:blur(18px);
+            border-radius:28px;
+            padding:40px;
+            box-shadow:0 10px 50px rgba(0,0,0,0.35);
+        }
+
+        h1{
+            font-size:42px;
+            margin-bottom:15px;
+            background:linear-gradient(to right,#ffffff,#c084fc);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+        }
+
+        h2{
+            margin-bottom:10px;
+        }
+
+        p{
+            color:#cbd5e1;
+            line-height:1.7;
+        }
+
+        .card{
+            background:rgba(255,255,255,0.05);
+            border:1px solid rgba(255,255,255,0.08);
+            border-radius:22px;
+            padding:25px;
+            transition:0.35s;
+            margin-top:20px;
+            overflow:hidden;
+            position:relative;
+        }
+
+        .card::before{
+            content:'';
+            position:absolute;
+            top:0;
+            left:0;
+            width:100%;
+            height:4px;
+            background:linear-gradient(to right,#8b5cf6,#ec4899);
+        }
+
+        .card:hover{
+            transform:translateY(-6px) scale(1.01);
+            box-shadow:0 15px 40px rgba(139,92,246,0.25);
+        }
+
+        a{
+            text-decoration:none;
+        }
+
+        .btn{
+            background:linear-gradient(to right,#8b5cf6,#ec4899);
+            color:white;
+            border:none;
+            padding:14px 28px;
+            border-radius:14px;
+            cursor:pointer;
+            font-size:15px;
+            font-weight:600;
+            transition:0.3s;
+        }
+
+        .btn:hover{
+            transform:translateY(-2px);
+            opacity:0.92;
+        }
+
+        .results-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:15px;
+            margin-top:20px;
+        }
+
+        .dice-card{
+            background:rgba(255,255,255,0.05);
+            padding:18px;
+            border-radius:18px;
+            border:1px solid rgba(255,255,255,0.08);
+        }
+
+        .success{
+            color:#4ade80;
+            font-weight:600;
+        }
+
+        .danger{
+            color:#fb7185;
+            font-weight:600;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:20px;
+            overflow:hidden;
+            border-radius:18px;
+        }
+
+        th{
+            background:rgba(255,255,255,0.08);
+            padding:18px;
+            text-align:left;
+        }
+
+        td{
+            padding:16px;
+            border-top:1px solid rgba(255,255,255,0.06);
+            color:#d1d5db;
+        }
+
+        tr:hover{
+            background:rgba(255,255,255,0.03);
+        }
+
+        .footer{
+            text-align:center;
+            margin-top:40px;
+            color:#94a3b8;
+            font-size:14px;
+        }
+
+        @media(max-width:768px){
+            .navbar{
+                flex-direction:column;
+                gap:20px;
+            }
+
+            h1{
+                font-size:32px;
+            }
+
+            .content{
+                padding:25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="navbar">
+            <div class="logo">Sabri Mohamed</div>
+
+            <div class="nav-links">
+                <a href="/">Accueil</a>
+                <a href="/game/">Mini Jeu</a>
+                <a href="/cours/">Cours</a>
+            </div>
+        </div>
+
+        <div class="content">
+            {% block content %}
+            {% endblock %}
+        </div>
+
+        <div class="footer">
+            © 2026 Sabri Mohamed — Python • Django • Mathematics
+        </div>
+
+    </div>
+
+</body>
+</html>
